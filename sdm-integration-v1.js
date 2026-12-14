@@ -260,14 +260,9 @@
       },true);
     }
 
-    // Gate tidak dipolling periodik. Status diperbarui saat portal dibuka,
-    // saat tab kembali aktif/focus, dan setelah begin/complete handover.
+    // Gate diperbarui saat portal dibuka dan setelah begin/complete handover.
+    // Tidak refresh hanya karena pindah tab/focus agar multi-akun tidak berkedip.
     setTimeout(refreshEmployeeGateShadow,0);
-    if(!window.__KA_SDM_LIVE_GATE_BOUND){
-      window.__KA_SDM_LIVE_GATE_BOUND=true;
-      document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshEmployeeGateShadow()});
-      window.addEventListener('focus',refreshEmployeeGateShadow);
-    }
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bootEmployeeShadow,{once:true});else bootEmployeeShadow();
 
