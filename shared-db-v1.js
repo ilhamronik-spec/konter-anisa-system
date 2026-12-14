@@ -498,14 +498,11 @@ function start(){
     timer=setInterval(autoSync,30000);
   }else setStatus('idle');
   window.addEventListener('online',autoSync);
-  window.addEventListener('focus',autoSync);
+  // Jangan sync hanya karena user berpindah tab/window. Pada workflow multi-akun
+  // hal ini sebelumnya memicu repaint berulang dan terlihat seperti halaman berkedip.
   document.addEventListener('input',queueSync,true);
   document.addEventListener('change',queueSync,true);
   document.addEventListener('click',e=>{if(e.target?.closest?.('button'))queueSync()},true);
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)syncNow(false);
-    else autoSync();
-  });
 }
 export function startKASharedDBV1(){start()}
 export const KASharedDBV1={start,pair,unpair,syncNow,getMediaUrl,status:()=>({paired:!!localStorage.getItem(TOKEN_KEY),busy,lastError,endpoint:ENDPOINT})};
